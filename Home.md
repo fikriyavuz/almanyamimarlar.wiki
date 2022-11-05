@@ -1,3 +1,75 @@
+// Online C# Editor for free
+// Write, Edit and Run your C# code using C# Online Compiler
+
+using System;
+using HtmlAgilityPack;
+using System.Net;
+using System.Text;
+
+public class HelloWorld
+{
+    public static void Main(string[] args)
+    {
+       
+        
+        
+          // using'lerini eklemeniz gerekiyor.
+
+            // Daha sonra kullanacağımız button'un click eventine
+
+            using (WebClient client = new WebClient()) // Html'i indirmek için bir İstemci Oluşturuyoruz.
+            {
+				for(var i=56; i<61; i++)
+				{
+				var link = "https://www.ak-berlin.de/nc/mitgliedersuche/mitglieder.html?tx_sisimembers_memberlist%5Bmember%5D%5Bliste%5D=K&tx_sisimembers_memberlist%5Bmember%5D%5Barea%5D=K&tx_sisimembers_memberlist%5B%40widget_0%5D%5BcurrentPage%5D="+i;
+                var uri = new Uri(link); // link yazan alana verisini okumak istediğimiz web sayfasının bağlantısını yazıyoruz.
+                var host = uri.Host; // bu kısım verdiğimiz linkin Base Url (Merkez Bağlantısı Örn: "http://www.fatihbas.net/2019/04/19/cpu-sicakligi/" adresinden bize sadece "www.fatihbas.net" i döndürüyor)'ni döndürüyor.
+                var scheme = uri.Scheme; // bu kısım ise girmiş olduğumuz linkin "HTTP" veya "HTTPS" olup olmadığını döndürüyor.
+
+                client.Encoding = Encoding.UTF8; // sayfa kodlama karakter ailesinin UTF-8 olduğunu belirtiyoruz (%90 web sayfaları UTF-8 Olarak kodlanmaktadır)
+
+                string html = client.DownloadString(link); // bu satırda ise web sayfasının içeriğini indiriyoruz.
+
+                // Bir HtmlDocument Oluşturarak indirmiş olduğumuz HTML ifadesini içerisine yüklüyoruz.
+                HtmlAgilityPack.HtmlDocument htmlDocument = new HtmlAgilityPack.HtmlDocument();
+                htmlDocument.LoadHtml(html);
+
+    
+                        // Gelen nesnemizin alt elemanlarını okurken sorun yaşamamız için yeni bir HtmlDocument oluşturuyoruz.
+                        // Ve artık istediğimiz dataları okuyabiliriz.
+                        //var linkNode = htmlDocument.DocumentNode.InnerHtml;
+					 //Console.WriteLine (linkNode.ToString());
+				 var anchor =htmlDocument.DocumentNode.SelectSingleNode("//*[@id='c114']/div/div").InnerHtml.ToString();
+				var sonuc="";
+				while(anchor.IndexOf("linkTo_UnCryptMailto")>0)
+				{
+					
+						//anchor=anchor.Substring(anchor.IndexOf("');"),anchor.-10); 
+						var temp=anchor.Substring(anchor.IndexOf("');")+5,60);
+						//Console.WriteLine (temp);
+						var temp2 = temp.IndexOf("</a>");
+					//Console.WriteLine (temp2);
+						var temp3 =(anchor.Substring(anchor.IndexOf("');")+5,temp2)+",").Replace("/ at /","@");
+						Console.WriteLine (temp3);
+						
+					//Console.WriteLine (temp3);
+						anchor =anchor.Substring(anchor.IndexOf("');")+55);
+						//Console.WriteLine ("------");
+						//Console.WriteLine (anchor.Length);
+					
+				}
+				//Console.WriteLine (sonuc);
+				}
+				
+			
+				
+
+            }
+    }
+}
+
+
+
 archibounjoum@gmail.com,
 kontakt@gerberarchitekten.de,
 motaleb@motaleb.de,
